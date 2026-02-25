@@ -1,0 +1,78 @@
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  /* Global Color Palette - Professional Light Theme with Brown Accents */
+  --primary-color: #9B5143;
+  /* Main Brown */
+  --primary-rgb: 155, 81, 67;
+  --secondary-color: #8B4513;
+  /* Saddle Brown */
+  --secondary-rgb: 139, 69, 19;
+  --accent-color: #A0522D;
+  /* Sienna */
+  --accent-rgb: 160, 82, 45;
+
+  --background-color: #FAF8F5;
+  /* Warm Off-White Background */
+  --surface-color: #FFFFFF;
+  /* Pure White Surface */
+  --text-primary: #2D1B12;
+  /* Dark Brown Text */
+  --text-secondary: #6B5444;
+  /* Medium Brown Secondary Text */
+  --border-color: #E8DDD1;
+  /* Light Tan Border */
+
+  color-scheme: light;
+  color: var(--text-primary);
+  background-color: var(--background-color);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+
+button:hover {
+  border-color: #646cff;
+}
+
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}

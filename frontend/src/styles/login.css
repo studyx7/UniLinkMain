@@ -1,0 +1,150 @@
+/* FULL PAGE CENTER (SAME AS HOME & SIGNUP) */
+.auth-page {
+  min-height: 100vh;
+  width: 100vw;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+}
+
+/* CARD */
+.login-container {
+  width: 360px;
+  padding: 32px;
+
+  background-color: var(--surface-color);
+  border-radius: 14px;
+
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* BACK TO DASHBOARD */
+.back-to-dashboard {
+  margin-bottom: 15px;
+}
+
+.back-to-dashboard a {
+  color: var(--text-secondary);
+  font-size: 13px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.back-to-dashboard a:hover {
+  color: var(--primary-color);
+}
+
+
+/* TITLE */
+.login-container h2 {
+  text-align: center;
+  margin-bottom: 22px;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+/* FORM */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* INPUTS & SELECT */
+.login-form input,
+.login-form select {
+  padding: 11px;
+  font-size: 14px;
+
+  border-radius: 6px;
+  background-color: var(--background-color);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+  /* 👈 TEXT VISIBILITY FIX */
+}
+
+/* PLACEHOLDER */
+.login-form input::placeholder {
+  color: #6b7280;
+}
+
+/* FOCUS */
+.login-form input:focus,
+.login-form select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  background-color: var(--surface-color);
+}
+
+/* BUTTON */
+.login-form button {
+  margin-top: 10px;
+  padding: 11px;
+
+  background-color: var(--primary-color);
+  color: #ffffff;
+
+  border: none;
+  border-radius: 6px;
+
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.login-form button:hover {
+  background-color: var(--secondary-color);
+}
+
+/* ERROR */
+.error {
+  color: red;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* FORGOT PASSWORD LINK */
+.forgot-password-link {
+  text-align: center;
+  margin-top: -5px;
+}
+
+.forgot-password-link a {
+  color: var(--primary-color);
+  text-decoration: none;
+  font-size: 13px;
+  transition: color 0.3s ease;
+}
+
+.forgot-password-link a:hover {
+  color: var(--secondary-color);
+  text-decoration: underline;
+}
+
+/* SIGNUP PROMPT */
+.signup-prompt {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.signup-prompt a {
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.signup-prompt a:hover {
+  color: var(--secondary-color);
+  text-decoration: underline;
+}

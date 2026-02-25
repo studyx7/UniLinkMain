@@ -1,0 +1,70 @@
+
+C:\UniLink\frontend\src\pages\UnifiedChat.jsx
+  17:12  error    'loading' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              no-unused-vars
+  17:21  error    'setLoading' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           no-unused-vars
+  21:9   error    Error: Cannot access variable before it is declared
+
+`fetchConversations` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+  19 |     // Initial fetch and handling navigation state
+  20 |     useEffect(() => {
+> 21 |         fetchConversations();
+     |         ^^^^^^^^^^^^^^^^^^ `fetchConversations` accessed before it is declared
+  22 |
+  23 |         // Poll for updates
+  24 |         const interval = setInterval(fetchConversations, 5000);
+
+  66 |
+  67 |
+> 68 |     const fetchConversations = async () => {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 69 |         try {
+     | ^^^^^^^^^^^^^
+> 70 |             const res = await axios.get(`http://localhost:8000/api/conversations/${currentUserId}/`);
+     | ^^^^^^^^^^^^^
+> 71 |             setConversations(res.data);
+     | ^^^^^^^^^^^^^
+> 72 |         } catch (err) {
+     | ^^^^^^^^^^^^^
+> 73 |             console.error("Error fetching conversations:", err);
+     | ^^^^^^^^^^^^^
+> 74 |         }
+     | ^^^^^^^^^^^^^
+> 75 |     };
+     | ^^^^^^^ `fetchConversations` is declared here
+  76 |
+  77 |     const fetchMessages = async (conv) => {
+  78 |         try {  react-hooks/immutability
+  26:8   warning  React Hook useEffect has a missing dependency: 'fetchConversations'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                react-hooks/exhaustive-deps
+  32:13  error    Error: Cannot access variable before it is declared
+
+`fetchMessages` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+  30 |         let interval;
+  31 |         if (activeConv) {
+> 32 |             fetchMessages(activeConv);
+     |             ^^^^^^^^^^^^^ `fetchMessages` accessed before it is declared
+  33 |             interval = setInterval(() => fetchMessages(activeConv), 3000);
+  34 |         }
+  35 |         return () => clearInterval(interval);
+
+  75 |     };
+  76 |
+> 77 |     const fetchMessages = async (conv) => {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 78 |         try {
+     | ^^^^^^^^^^^^^
+> 79 |             let url = "";
+     …
+     | ^^^^^^^^^^^^^
+> 95 |         }
+     | ^^^^^^^^^^^^^
+> 96 |     };
+     | ^^^^^^^ `fetchMessages` is declared here
+  97 |
+  98 |     const handleSendMessage = async (e) => {
+  99 |         e.preventDefault();                                                                                                                                                                                                                                                                 react-hooks/immutability
+  36:8   warning  React Hook useEffect has a missing dependency: 'fetchMessages'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     react-hooks/exhaustive-deps
+
+✖ 6 problems (4 errors, 2 warnings)
+

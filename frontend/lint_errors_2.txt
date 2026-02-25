@@ -1,0 +1,50 @@
+﻿
+C:\UniLink\frontend\src\pages\UnifiedChat.jsx
+  51:9   error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  49 |     // Initial fetch and handling navigation state
+  50 |     useEffect(() => {
+> 51 |         fetchConversations();
+     |         ^^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  52 |
+  53 |         // Poll for updates
+  54 |         const interval = setInterval(fetchConversations, 5000);                           react-hooks/set-state-in-effect
+  62:13  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  60 |         let interval;
+  61 |         if (activeConv) {
+> 62 |             fetchMessages(activeConv);
+     |             ^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  63 |             interval = setInterval(() => fetchMessages(activeConv), 3000);
+  64 |         }
+  65 |         return () => clearInterval(interval);     react-hooks/set-state-in-effect
+  90:17  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  88 |
+  89 |             if (targetConv) {
+> 90 |                 setActiveConv(targetConv);
+     |                 ^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  91 |                 // Clear state so we don't re-trigger on refresh
+  92 |                 window.history.replaceState({}, document.title);
+  93 |             }  react-hooks/set-state-in-effect
+
+Γ£û 3 problems (3 errors, 0 warnings)
+

@@ -1,0 +1,90 @@
+/* FULL PAGE CENTER (SAME AS HOME) */
+.auth-page {
+  min-height: 100vh;
+  width: 100vw;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+}
+
+/* CARD */
+.signup-container {
+  width: 380px;
+  padding: 32px;
+
+  background-color: var(--surface-color);
+  border-radius: 14px;
+
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* TITLE */
+.signup-container h2 {
+  text-align: center;
+  margin-bottom: 22px;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+/* FORM */
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* INPUTS & SELECT */
+.signup-form input,
+.signup-form select {
+  padding: 11px;
+  font-size: 14px;
+
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+
+  background-color: var(--background-color);
+  color: var(--text-primary);
+  /* Added explicit dark color */
+}
+
+.signup-form input::placeholder {
+  color: #9ca3af;
+  /* Added placeholder color */
+}
+
+.signup-form input:focus,
+.signup-form select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  background-color: var(--surface-color);
+}
+
+/* BUTTON */
+.signup-form button {
+  margin-top: 14px;
+  padding: 11px;
+
+  background-color: var(--primary-color);
+  color: white;
+
+  border: none;
+  border-radius: 6px;
+
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.signup-form button:hover {
+  background-color: var(--secondary-color);
+}
+
+/* ERROR */
+.error {
+  font-size: 12px;
+  color: red;
+}
